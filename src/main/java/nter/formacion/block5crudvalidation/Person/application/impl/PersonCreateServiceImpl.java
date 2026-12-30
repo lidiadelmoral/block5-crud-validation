@@ -18,7 +18,6 @@ public class PersonCreateServiceImpl implements PersonCreateService {
     @Override
     public PersonEntity create(PersonInputDto inputDto) {
 
-
         return personCreateRepository
                 .create(personMapperDto
                         .toDomain(inputDto));
