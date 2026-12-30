@@ -2,6 +2,7 @@ package nter.formacion.block5crudvalidation.Person.infrastructure.controller;
 
 import lombok.RequiredArgsConstructor;
 import nter.formacion.block5crudvalidation.Person.application.PersonCreateService;
+import nter.formacion.block5crudvalidation.Person.application.PersonDeleteService;
 import nter.formacion.block5crudvalidation.Person.application.PersonReadService;
 import nter.formacion.block5crudvalidation.Person.application.PersonUpdateService;
 import nter.formacion.block5crudvalidation.Person.application.mapper.PersonMapperDto;
@@ -16,13 +17,14 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/person")
+@RequestMapping("/persons")
 public class PersonController {
 
     private final PersonCreateService personCreateService;
     private final PersonMapperDto personMapperDto;
     private final PersonReadService personReadService;
     private final PersonUpdateService personUpdateService;
+    private final PersonDeleteService personDeleteService;
 
     @PostMapping
     public ResponseEntity<PersonOutputDto> create(@RequestBody PersonInputDto personInputDto){
@@ -63,6 +65,12 @@ public class PersonController {
                 .ok(personMapperDto
                         .toOutput(personUpdateService
                                 .update(id, personInputDto)));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id){
+        personDeleteService.deleteById(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
