@@ -3,10 +3,11 @@ package nter.formacion.block5crudvalidation.Person.infrastructure.controller;
 import lombok.RequiredArgsConstructor;
 import nter.formacion.block5crudvalidation.Person.application.PersonCreateService;
 import nter.formacion.block5crudvalidation.Person.application.PersonReadService;
+import nter.formacion.block5crudvalidation.Person.application.PersonUpdateService;
 import nter.formacion.block5crudvalidation.Person.application.mapper.PersonMapperDto;
 import nter.formacion.block5crudvalidation.Person.infrastructure.controller.dto.input.PersonInputDto;
+import nter.formacion.block5crudvalidation.Person.infrastructure.controller.dto.input.PersonUpdateDto;
 import nter.formacion.block5crudvalidation.Person.infrastructure.controller.dto.output.PersonOutputDto;
-import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,6 +22,7 @@ public class PersonController {
     private final PersonCreateService personCreateService;
     private final PersonMapperDto personMapperDto;
     private final PersonReadService personReadService;
+    private final PersonUpdateService personUpdateService;
 
     @PostMapping
     public ResponseEntity<PersonOutputDto> create(@RequestBody PersonInputDto personInputDto){
@@ -53,6 +55,14 @@ public class PersonController {
                 .ok(personMapperDto
                         .toOutput(personReadService
                                 .readByName(name)));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<PersonOutputDto> update(@PathVariable Long id, @RequestBody PersonUpdateDto personInputDto){
+        return ResponseEntity
+                .ok(personMapperDto
+                        .toOutput(personUpdateService
+                                .update(id, personInputDto)));
     }
 
 }
