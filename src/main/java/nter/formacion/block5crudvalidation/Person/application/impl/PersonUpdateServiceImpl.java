@@ -8,6 +8,7 @@ import nter.formacion.block5crudvalidation.Person.infrastructure.controller.dto.
 import nter.formacion.block5crudvalidation.Person.infrastructure.controller.dto.input.PersonUpdateDto;
 import nter.formacion.block5crudvalidation.Person.infrastructure.repository.impl.PersonReadRepositoryImpl;
 import nter.formacion.block5crudvalidation.Person.infrastructure.repository.impl.PersonUpdateRepositoryImpl;
+import nter.formacion.block5crudvalidation.shared.exception.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -24,9 +25,8 @@ public class PersonUpdateServiceImpl implements PersonUpdateService {
     public PersonEntity update(Long id, PersonUpdateDto personInputDto) {
         PersonEntity existingPerson = personReadRepository.readById(id)
                 .orElseThrow(() ->
-                        new ResponseStatusException(
-                                HttpStatus.NOT_FOUND,
-                                "Person not found with id: " + id
+                new EntityNotFoundException(
+                        "Person not found with id: " + id
                         ));
 
         personMapperDto.updateEntityFromDto(personInputDto, existingPerson);

@@ -5,6 +5,7 @@ import nter.formacion.block5crudvalidation.Person.application.PersonReadService;
 import nter.formacion.block5crudvalidation.Person.application.mapper.PersonMapperDto;
 import nter.formacion.block5crudvalidation.Person.domain.PersonEntity;
 import nter.formacion.block5crudvalidation.Person.infrastructure.repository.impl.PersonReadRepositoryImpl;
+import nter.formacion.block5crudvalidation.shared.exception.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -24,8 +25,7 @@ public class PersonReadServiceImpl implements PersonReadService {
         return personReadRepository
                 .readById(id)
                 .orElseThrow(() ->
-                        new ResponseStatusException(
-                HttpStatus.NOT_FOUND,
+                        new EntityNotFoundException(
                 "Person not found with id: " + id
         ));
 
@@ -37,8 +37,7 @@ public class PersonReadServiceImpl implements PersonReadService {
         return personReadRepository
                 .readByName(name)
                 .orElseThrow(() ->
-                        new ResponseStatusException(
-                                HttpStatus.NOT_FOUND,
+                        new EntityNotFoundException(
                                 "Person not found with name: " + name
                         ));
     }

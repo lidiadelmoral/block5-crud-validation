@@ -1,5 +1,6 @@
 package nter.formacion.block5crudvalidation.Person.infrastructure.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import nter.formacion.block5crudvalidation.Person.application.PersonCreateService;
 import nter.formacion.block5crudvalidation.Person.application.PersonDeleteService;
@@ -27,7 +28,7 @@ public class PersonController {
     private final PersonDeleteService personDeleteService;
 
     @PostMapping
-    public ResponseEntity<PersonOutputDto> create(@RequestBody PersonInputDto personInputDto){
+    public ResponseEntity<PersonOutputDto> create(@Valid @RequestBody PersonInputDto personInputDto){
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(personMapperDto
@@ -60,7 +61,7 @@ public class PersonController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<PersonOutputDto> update(@PathVariable Long id, @RequestBody PersonUpdateDto personInputDto){
+    public ResponseEntity<PersonOutputDto> update(@Valid @PathVariable Long id, @Valid @RequestBody PersonUpdateDto personInputDto){
         return ResponseEntity
                 .ok(personMapperDto
                         .toOutput(personUpdateService
